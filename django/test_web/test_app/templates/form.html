@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>form</title>
+  </head>
+  <body>
+    <h1>contact me</h1>
+    <form action="" method="post">
+      {% csrf_token %}
+      <h1>enter the details here</h1>
+      <input type="text" name="name" placeholder="enter the name here" />
+      <input type="number" name="number" placeholder="contact number" />
+      <button type="submit">Submit</button>
+    </form>
+    <div>
+      {% for i in data %} 
+          {{i.name}}-{{i.number}} <br>
+      {% endfor %}
+    </div>
+  </body>
+</html>

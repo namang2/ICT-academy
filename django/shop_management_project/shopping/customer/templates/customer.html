@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>customer details page</title>
+  </head>
+  <body>
+    <h1>Enter the customer details here</h1>
+    <form action="" method="post">
+      {% csrf_token %}
+      <input type="text" name="c_name" placeholder="enter the customer name" />
+      <input
+        type="number"
+        name="c_number"
+        placeholder="enter the customer number here"
+      />
+      <input
+        type="email"
+        name="c_email"
+        placeholder="enter the eamil address of the customer"
+      />
+      <input
+        type="text"
+        name="c_address"
+        placeholder="enter the address of the customer"
+      />
+      <button type="submit">Submit</button>
+    </form>
+
+    <br>
+    <div>
+      {% for i in data reversed%}
+      <div>  <h3>{{forloop.counter}} :Name: {{i.c_name}}</h3>
+      <p>contact:{{i.c_number}} ,email {{i.c_email}}
+      ,Address{{i.c_address}}
+      </div>
+      {% endfor %}
+
+      <a href="{% url 'product' %}">
+          <button>product section</button>
+
+      <a href="{% url 'bill' %}">
+        <button>billing section</button>
+    </div>
+
+  </body>
+</html>

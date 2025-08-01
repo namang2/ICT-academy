@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TO DO lIST</title>
+  </head>
+  <body>
+    <h1>it is the edit page</h1>
+    <form action="" method="post">
+      {% csrf_token %}
+      <input type="text" name="title" placeholder="enter the title here" />
+      <input type="text" name="task" placeholder="enter the task here" />
+      <input type="date" name="date" placeholder="enter the date" />
+      <button type="submit">submit</button>
+    </form>
+
+    <div>{{data.title}}-{{data.task}}-{{data.date}}</div>
+  </body>
+</html>
